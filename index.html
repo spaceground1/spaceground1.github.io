@@ -4,319 +4,470 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SpaceGround（ダジャレ玉）の公式サイト!?</title>
+  <link rel="icon" href="https://assets.st-note.com/production/uploads/images/47482397/profile_5df02bc959f532456113f19863d1f1c7.jpg?fit=bounds&format=jpeg&quality=85&width=330">
+  <meta property="og:title" content="SpaceGroundの公式サイト">
+  <meta property="og:description" content="好きなものやおすすめサイトをまとめています。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spaceground1.github.io/">
+  <meta property="og:image" content="https://assets.st-note.com/production/uploads/images/47482397/profile_5df02bc959f532456113f19863d1f1c7.jpg?fit=bounds&format=jpeg&quality=85&width=330">
+  <meta name="twitter:card" content="summary">
   <style>
-    /* 全体のデザイン */
+    :root {
+      --primary: #4A90E2;
+      --text-main: #2c3e50;
+      --text-sub: #555;
+      --text-muted: #7f8c8d;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-soft: rgba(248, 251, 252, 0.8);
+      --border: rgba(225, 232, 237, 0.8);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
       background: linear-gradient(135deg, #f4f7f6 0%, #e0eaf5 100%);
-      color: #333;
+      color: var(--text-main);
       margin: 0;
-      /* ▼ 修正: 余白の重複を防ぐため、上部のpaddingを0にしました ▼ */
-      padding: 0 20px 40px 20px; 
+      padding: 0 20px 50px;
       line-height: 1.8;
       min-height: 100vh;
     }
-    .container {
-      max-width: 800px;
-      /* ▼ 修正: 上部に50vh（画面の高さの50%）の余白を追加し、全体を下にずらしました ▼ */
-      margin: 50vh auto 0;
+
+    .bg-slider {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+      animation: bgFade 12s infinite;
     }
 
-    /* プロフィール部分のデザイン */
+    .bg1 {
+      background-image: url('rugbyjapan.jpg');
+      animation-delay: 0s;
+    }
+
+    .bg2 {
+      background-image: url('kudo.jpg');
+      animation-delay: -6s;
+    }
+
+    @keyframes bgFade {
+      0%   { opacity: 1; }
+      42%  { opacity: 1; }
+      50%  { opacity: 0; }
+      92%  { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 32vh auto 0;
+    }
+
     .profile-header {
       display: flex;
-      align-items: center; /* 画像とボックスの縦の中央を揃える */
-      gap: 25px; /* 画像とボックスの間の余白 */
-      margin-bottom: 40px;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 36px;
     }
-    .profile-text-box {
-      display: inline-block; 
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(5px);
-      padding: 10px 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    }
+
     .profile-img {
-      width: 120px;
-      height: 120px;
+      width: 116px;
+      height: 116px;
       background-color: #ddd;
       border-radius: 50%;
-      margin: 0; /* ←ここを変更（0 auto 20px を 0 に） */
       object-fit: cover;
-      border: 4px solid white;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 4px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
     }
+
+    .profile-text-box {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      padding: 14px 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
     h1 {
       margin: 0;
       font-size: 2rem;
-      color: #2c3e50;
+      line-height: 1.3;
     }
+
     .subtitle {
-      color: #7f8c8d;
-      font-size: 1.1rem;
-      margin-top: 5px;
-      margin-bottom: 0; 
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin: 4px 0 0;
     }
 
-    /* 各セクション（白いカード）のデザイン */
     .section-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(5px);
-      padding: 30px 40px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-      margin-bottom: 30px;
-    }
-    h2 {
-      color: #4A90E2;
-      border-bottom: 2px solid #e1e8ed;
-      padding-bottom: 10px;
-      margin-top: 0;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      padding: 32px 38px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      margin-bottom: 28px;
     }
 
-    /* リンクカードのデザイン */
+    h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin: 0 0 20px;
+      font-size: 1.35rem;
+    }
+
+    .qa-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qa-label {
+      margin: 0 0 12px;
+      font-weight: bold;
+    }
+
     .category-list {
-      list-style-type: none;
+      list-style: none;
       padding: 0;
-      margin: 0;
+      margin: 24px 0 0;
     }
+
     .category-item {
-      margin-bottom: 35px;
+      margin-bottom: 36px;
     }
+
+    .category-item:last-child {
+      margin-bottom: 0;
+    }
+
     .category-title {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: bold;
-      color: #2c3e50;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
+
     .category-desc {
-      margin-bottom: 15px;
-      color: #555;
+      margin: 0 0 14px;
+      color: var(--text-sub);
+      font-size: 0.95rem;
     }
-    
-    .link-group {
+
+    .card-group {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    .link-card {
+
+    .item-card {
+      padding: 18px 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(74, 144, 226, 0.1);
+    }
+
+    .item-header {
       display: flex;
-      flex-direction: column;
-      padding: 16px;
-      background: rgba(248, 251, 252, 0.7);
-      border: 1px solid rgba(225, 232, 237, 0.5);
-      border-radius: 12px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    .link-card:hover {
-      background: rgba(255, 255, 255, 0.95);
-      border-color: #4A90E2;
-      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.1);
-      transform: translateX(5px); 
-    }
-    .link-text {
-      color: #333;
-      font-weight: bold;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 6px;
-      line-height: 1.5;
     }
-    .link-url {
-      color: #7f8c8d;
+
+    .item-title {
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    .item-meta {
       font-size: 0.85rem;
-      word-break: break-all;
+      color: var(--text-muted);
+    }
+
+    .item-desc {
+      margin: 0 0 14px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .link-buttons {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-btn {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .link-url::before {
-      content: '🔗'; 
-      font-size: 0.8rem;
-    }
-
-    /* SNSとフッター */
-    .social-links {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-top: 15px;
-    }
-    .social-btn {
-      display: inline-block;
-      padding: 10px 25px;
-      border-radius: 50px;
-      color: white;
+      padding: 6px 14px;
+      background: #fff;
+      border: 1px solid #d1dce5;
+      border-radius: 999px;
+      color: var(--primary);
+      font-size: 0.85rem;
       font-weight: bold;
       text-decoration: none;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
+
+    .link-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
     .social-btn:hover {
       transform: translateY(-2px);
       opacity: 0.9;
     }
-    .btn-x { background: #000000; }
+
+    .btn-x { background: #000; }
     .btn-note { background: #41C9B4; }
-    .btn-github { background: #333333; }
-    
+    .btn-github { background: #333; }
+
     footer {
       text-align: center;
       color: #333;
       font-weight: bold;
-      text-shadow: 1px 1px 3px rgba(255,255,255,0.9), -1px -1px 3px rgba(255,255,255,0.9);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
       font-size: 0.9rem;
-      margin-top: 40px;
+      margin-top: 36px;
     }
 
-    /* スライドショー用のデザインとアニメーション */
-    .bg-slider {
-      position: fixed; 
-      top: 0; left: 0; width: 100%; height: 100%;
-      background-size: cover;
-      background-position: center;
-      z-index: -1; 
-      opacity: 0;  
-      animation: fade 15s infinite; 
-    }
-    
-    .bg1 { background-image: url('rugbyjapan.jpg'); animation-delay: 0s; }
-    .bg2 { background-image: url('kudo.jpg'); animation-delay: 5s; }
+    @media (max-width: 600px) {
+      body {
+        padding: 0 14px 40px;
+      }
 
-    @keyframes fade {
-      0%   { opacity: 0; }
-      10%  { opacity: 1; }
-      33%  { opacity: 1; }
-      43%  { opacity: 0; }
-      100% { opacity: 0; }
+      .container {
+        margin-top: 22vh;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .profile-img {
+        width: 96px;
+        height: 96px;
+      }
+
+      .profile-text-box {
+        padding: 12px 24px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .section-card {
+        padding: 22px 18px;
+      }
+
+      .item-card {
+        padding: 15px 16px;
+      }
     }
-    
   </style>
 </head>
 <body>
-  <!-- スライドショー用の箱 -->
   <div class="bg-slider bg1"></div>
   <div class="bg-slider bg2"></div>
-  <div class="bg-slider bg3"></div>
-  
+
   <div class="container">
-    
-    <!-- ヘッダー -->
-    <div class="profile-header">
+    <header class="profile-header">
       <img src="https://assets.st-note.com/production/uploads/images/47482397/profile_5df02bc959f532456113f19863d1f1c7.jpg?fit=bounds&format=jpeg&quality=85&width=330" alt="プロフィール画像" class="profile-img">
       <div class="profile-text-box">
         <h1>SpaceGround</h1>
         <p class="subtitle">Reservoir Engineer</p>
       </div>
-    </div>
+    </header>
 
-    <!-- 自己紹介セクション -->
-    <div class="section-card">
+    <section class="section-card">
       <h2>自己紹介</h2>
       <p>
         25歳大学院卒社会人1年目男です。<br>
         文系脳だけどなぜか理系修士卒で就職してます。<br>
         GitHub初心者です。GitHub Pagesを使って、AIで作成しました。<br>
-        画像表示はスマホでは見づらいかもです。すみません。<br>
         特に何に使うか決めてないけど、好きなもののリンクなど貼っています。
       </p>
       <p>
         <strong>いろいろハマる傾向があります。今までハマってきたもの：</strong><br>
         宇宙開発競争、ラグビー観戦、三代目三遊亭金馬の落語、洗脳・瞑想（変成意識）、北朝鮮
       </p>
-      
-      <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed #e1e8ed;">
-        <p style="margin-bottom: 10px; font-weight: bold; color: #2c3e50;">
-          💬 質問などがありましたら、こちらから！気まぐれで回答します。
-        </p>
-        <a href="https://note.com/qa/spaceground" target="_blank" rel="noopener noreferrer" class="link-card">
-          <span class="link-text">SpaceGroundへの質問箱（note）</span>
-          <span class="link-url">https://note.com/spaceground/qa/spaceground</span>
-        </a>
-      </div> 
-      
-    </div>
 
-    <!-- 好きなもの ＆ おすすめサイトセクション -->
-    <div class="section-card">
+      <div class="qa-box">
+        <p class="qa-label">💬 質問などがありましたら、こちらから！気まぐれで回答します。</p>
+        <div class="link-buttons">
+          <a href="https://note.com/qa/spaceground" target="_blank" rel="noopener noreferrer" class="link-btn">📮 SpaceGroundへの質問箱（note）</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
       <h2>好きなもの ＆ おすすめサイト</h2>
       <p>私が普段よく見ているサイトや、お気に入りのコンテンツです。</p>
-      
+
       <ul class="category-list">
-        <!-- カテゴリ1: 北朝鮮 -->
         <li class="category-item">
           <div class="category-title">北朝鮮</div>
-          <div class="category-desc">最近は北朝鮮情報にハマっています。</div>
-          <div class="link-group">
-            <a href="https://www.intchoson.com/" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">北朝鮮に関する情報を有志がまとめているサイトです。安全です。朝鮮語辞典が有能だと感じます。</span>
-              <span class="link-url">https://www.intchoson.com/</span>
-            </a>
-            <a href="https://youtube.com/@-meari-" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">朝鮮中央TVの高画質動画をあげているYoutubeチャンネルです。安全です。</span>
-              <span class="link-url">https://youtube.com/@-meari-</span>
-            </a>
-            <a href="http://www.naenara.com.kp/main/index/ja/first" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">日本語版のnaenara（北朝鮮のサイト）リンクです。アクセスは自己責任です。</span>
-              <span class="link-url">http://www.naenara.com.kp/main/index/ja/first</span>
-            </a>
-          </div>
-        </li>
-        
-        <!-- カテゴリ2: 情報収集 -->
-        <li class="category-item">
-          <div class="category-title">情報収集</div>
-          <div class="category-desc">尊敬する方々の情報発信などから学んでいます。</div>
-          <div class="link-group">
-            <a href="https://tomabechi.jp/" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">認知科学者の苫米地英人さんのブログサイトです。</span>
-              <span class="link-url">https://tomabechi.jp/</span>
-            </a>
-            <a href="https://masarusato.theletter.jp/" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">元外交官の佐藤優さんのメルマガサイトです。</span>
-              <span class="link-url">https://masarusato.theletter.jp/</span>
-            </a>
-            <a href="https://miyadai.com/" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">社会学者の宮台真司さんのサイトです。</span>
-              <span class="link-url">https://miyadai.com/</span>
-            </a>
+          <p class="category-desc">最近は北朝鮮情報にハマっています。</p>
+          <div class="card-group">
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">北朝鮮情報まとめ（intchoson）</span>
+                <span class="item-meta">有志サイト</span>
+              </div>
+              <p class="item-desc">北朝鮮に関する情報を有志がまとめているサイトです。安全です。朝鮮語辞典が有能だと感じます。</p>
+              <div class="link-buttons">
+                <a href="https://www.intchoson.com/" target="_blank" rel="noopener noreferrer" class="link-btn">🌐 サイトを見る</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">meari（朝鮮中央TVアーカイブ）</span>
+                <span class="item-meta">YouTube</span>
+              </div>
+              <p class="item-desc">朝鮮中央TVの高画質動画をあげているYouTubeチャンネルです。安全です。</p>
+              <div class="link-buttons">
+                <a href="https://youtube.com/@-meari-" target="_blank" rel="noopener noreferrer" class="link-btn">▶ YouTubeチャンネル</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">ネナラ（Naenara）</span>
+                <span class="item-meta">公式サイト・日本語版</span>
+              </div>
+              <p class="item-desc">日本語版のnaenara（北朝鮮のサイト）リンクです。アクセスは自己責任です。</p>
+              <div class="link-buttons">
+                <a href="http://www.naenara.com.kp/main/index/ja/first" target="_blank" rel="noopener noreferrer" class="link-btn">🌐 サイトを見る</a>
+              </div>
+            </div>
           </div>
         </li>
 
-        <!-- カテゴリ3: スポーツ観戦 -->
+        <li class="category-item">
+          <div class="category-title">情報収集</div>
+          <p class="category-desc">尊敬する方々の情報発信などから学んでいます。</p>
+          <div class="card-group">
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">苫米地英人</span>
+                <span class="item-meta">認知科学者</span>
+              </div>
+              <p class="item-desc">認知科学者の苫米地英人さんの発信をチェックしています。</p>
+              <div class="link-buttons">
+                <a href="https://tomabechi.jp/" target="_blank" rel="noopener noreferrer" class="link-btn">🌐 公式ブログ</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">佐藤優</span>
+                <span class="item-meta">元外交官・作家</span>
+              </div>
+              <p class="item-desc">元外交官の佐藤優さんのメルマガなどから学んでいます。</p>
+              <div class="link-buttons">
+                <a href="https://masarusato.theletter.jp/" target="_blank" rel="noopener noreferrer" class="link-btn">✉️ メルマガ（theLetter）</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">宮台真司</span>
+                <span class="item-meta">社会学者</span>
+              </div>
+              <p class="item-desc">社会学者の宮台真司さんのサイトや発言を追っています。</p>
+              <div class="link-buttons">
+                <a href="https://miyadai.com/" target="_blank" rel="noopener noreferrer" class="link-btn">🌐 公式サイト</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="category-item">
           <div class="category-title">スポーツ観戦</div>
-          <div class="category-desc">駅伝とラグビーが特に好きです。</div>
-          <div class="link-group">
-            <a href="https://web.spo.live/team/Waseda_Kyoso_LD/home" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">駅伝は早稲田大学を応援しています。SpoLiveのリンクです。</span>
-              <span class="link-url">https://web.spo.live/team/Waseda_Kyoso_LD/home/</span>
-            </a>
-            <a href="https://www.suntory.co.jp/culture-sports/sungoliath/" target="_blank" rel="noopener noreferrer" class="link-card">
-              <span class="link-text">ラグビーは東京サントリーサンゴリアスを応援しています。</span>
-              <span class="link-url">https://www.suntory.co.jp/culture-sports/sungoliath/</span>
-            </a>
+          <p class="category-desc">駅伝とラグビーが特に好きです。</p>
+          <div class="card-group">
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">早稲田大学 競走部</span>
+                <span class="item-meta">駅伝</span>
+              </div>
+              <p class="item-desc">駅伝は早稲田大学を応援しています。</p>
+              <div class="link-buttons">
+                <a href="https://web.spo.live/team/Waseda_Kyoso_LD/home" target="_blank" rel="noopener noreferrer" class="link-btn">🏃 SpoLive</a>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">東京サントリーサンゴリアス</span>
+                <span class="item-meta">ラグビー</span>
+              </div>
+              <p class="item-desc">ラグビーは東京サントリーサンゴリアスを応援しています。</p>
+              <div class="link-buttons">
+                <a href="https://www.suntory.co.jp/culture-sports/sungoliath/" target="_blank" rel="noopener noreferrer" class="link-btn">🏉 公式サイト</a>
+              </div>
+            </div>
           </div>
         </li>
       </ul>
-    </div>
+    </section>
 
-    <!-- SNS・リンク セクション -->
-    <div class="section-card">
+    <section class="section-card">
       <h2>アカウント ＆ リンク</h2>
       <p>以下のSNSやブログでも発信しています。ぜひ覗いてみてください！</p>
       <div class="social-links">
-        <a href="https://x.com/spaceground1?s=11&t=u7TNW42MMpo2gprekL1yNw" target="_blank" rel="noopener noreferrer" class="social-btn btn-x">X (Twitter)</a>
+        <a href="https://x.com/spaceground1" target="_blank" rel="noopener noreferrer" class="social-btn btn-x">X (Twitter)</a>
         <a href="https://note.com/spaceground" target="_blank" rel="noopener noreferrer" class="social-btn btn-note">note</a>
         <a href="https://github.com/spaceground1" target="_blank" rel="noopener noreferrer" class="social-btn btn-github">GitHub</a>
       </div>
-    </div>
+    </section>
 
-    <!-- フッター -->
     <footer>
       <p>&copy; 2026 SpaceGround. All Rights Reserved.</p>
     </footer>
-
   </div>
 </body>
 </html>
