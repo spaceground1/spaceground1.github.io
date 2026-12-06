@@ -645,7 +645,7 @@
   </div>
 
   <script>
-    fetch('diary.json')
+    fetch('diary.json?t=' + Date.now(), { cache: 'no-store' })
       .then(response => {
         if (!response.ok) throw new Error('読み込み失敗');
         return response.json();
