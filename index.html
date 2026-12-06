@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://spaceground1.github.io/">
   <meta property="og:image" content="https://assets.st-note.com/production/uploads/images/47482397/profile_5df02bc959f532456113f19863d1f1c7.jpg?fit=bounds&format=jpeg&quality=85&width=330">
   <meta name="twitter:card" content="summary">
+  
   <style>
     :root {
       --primary: #4A90E2;
@@ -306,6 +307,52 @@
         padding: 15px 16px;
       }
     }
+
+    .diary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diary-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .diary-item:hover {
+      border-color: var(--primary);
+    }
+
+    .diary-header {
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: bold;
+      list-style: none;
+    }
+
+    .diary-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .diary-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .diary-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
@@ -339,6 +386,13 @@
         <div class="link-buttons">
           <a href="https://note.com/qa/spaceground" target="_blank" rel="noopener noreferrer" class="link-btn">📮 SpaceGroundへの質問箱（note）</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>ミニ日記・雑記</h2>
+      <div id="diary-list" class="diary-list">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">読み込み中...</p>
       </div>
     </section>
 
@@ -473,5 +527,49 @@
       <p>&copy; 2026 SpaceGround. All Rights Reserved.</p>
     </footer>
   </div>
+
+  <script>
+    fetch('diary.json')
+      .then(response => {
+        if (!response.ok) throw new Error('読み込み失敗');
+        return response.json();
+      })
+      .then(posts => {
+        const container = document.getElementById('diary-list');
+        container.innerHTML = '';
+
+        posts.forEach((post, index) => {
+          const details = document.createElement('details');
+          details.className = 'diary-item';
+          if (index === 0) details.open = true; // 最新の1件だけ最初から開く
+
+          const summary = document.createElement('summary');
+          summary.className = 'diary-header';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'diary-date';
+          dateSpan.textContent = post.date;
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'diary-title';
+          titleSpan.textContent = post.title;
+
+          const bodyDiv = document.createElement('div');
+          bodyDiv.className = 'diary-body';
+          bodyDiv.textContent = post.body;
+
+          summary.appendChild(dateSpan);
+          summary.appendChild(titleSpan);
+          details.appendChild(summary);
+          details.appendChild(bodyDiv);
+          container.appendChild(details);
+        });
+      })
+      .catch(() => {
+        document.getElementById('diary-list').innerHTML =
+          '<p style="color: var(--text-muted); font-size: 0.9rem;">日記を読み込めませんでした。</p>';
+      });
+  </script>
+  
 </body>
 </html>
